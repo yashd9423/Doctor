@@ -1,0 +1,106 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   LINUX UTILITIES - COMMAND COMBINATIONS & PARSING
+Demonstrates basic system command combinations, including copy logging, word filtering, permissions, and aliases.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Redirects cp command output/errors to 'outfile' via standard redirection (cp source dest > outfile 2>&1).
+   2. Word Filter: Uses 'grep' with regex '\b\w{4}\b' to filter lines containing exactly 4-letter words into 'list'.
+   3. Relative Chmod: Modifies permissions relatively using 'chmod u+w,g-r test' (adds write to owner, removes read from group).
+   4. Alias setup: Defines 'alias ls="ls -a"' to display all files including hidden ones.
+   5. Word Count: Pipes the 'list' file through 'wc -w' to count the total number of words.
+==============================================================================
+
+27.	Write down Linux commands for following statements.
+i.	To redirect the output of cp command to a file named outfile.  Use this as an input file for remaining commands.
+ii.	To select the lines in a file which has 4 letter words in that line and redirect the output to the file named list. 
+iii.	Assign write permission to owner and remove read permission from group user for an ordinary file named test by relative way.
+iv.	Create an alias named ls that always lists all the files including hidden files.
+v.	Count the number of words in the list file.
+
+Here are the correct Linux commands (exam-ready, crisp, and precise):
+
+⸻
+
+🟢 i) Redirect output of cp command to file outfile
+
+Since cp normally does not produce output, we can redirect its status message (or use echo-based logging):
+
+┌──[ COMMAND ]────────────────────────────────────┐
+│ cp sourcefile destinationfile > outfile 2>&1     │
+└────────────────────────────────────────────────┘
+
+👉 Explanation:
+
+* > outfile → redirects standard output
+* 2>&1 → also captures errors
+
+⸻
+
+🟢 ii) Select lines having 4-letter words and store in list
+
+Using grep with regex:
+
+┌──[ COMMAND ]────────────────────────────┐
+│ grep -E '\b\w{4}\b' inputfile > list     │
+└────────────────────────────────────────┘
+
+👉 Explanation:
+
+* \w{4} → matches 4-letter word
+* \b → word boundary
+* output redirected to list
+
+⸻
+
+🟢 iii) Change permissions (relative way)
+
+* Add write permission to owner
+* Remove read permission from group
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod u+w,g-r test             │
+└──────────────────────────────┘
+
+👉 Explanation:
+
+* u+w → add write to user (owner)
+* g-r → remove read from group
+
+⸻
+
+🟢 iv) Create alias for ls to show hidden files
+
+┌──[ COMMAND ]──────────────────┐
+│ alias ls='ls -a'               │
+└──────────────────────────────┘
+
+👉 If you want long format (more realistic):
+
+┌──[ COMMAND ]──────────────────┐
+│ alias ls='ls -al'              │
+└──────────────────────────────┘
+
+⸻
+
+🟢 v) Count number of words in list file
+
+┌──[ COMMAND ]──────────────────┐
+│ wc -w list                     │
+└──────────────────────────────┘
+
+👉 Explanation:
+
+* wc = word count
+* -w = counts words only
+
+⸻
+
+🚀 Quick Exam Tip (important)
+
+If examiner is strict:
+
+* Always mention command + short purpose
+* Use grep / chmod / alias / wc properly named

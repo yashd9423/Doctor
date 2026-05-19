@@ -1,0 +1,8 @@
+[OS KERNEL LOG]: Page Fault at Page 0. Invoking Page Fault Handler...
+[OS KERNEL LOG]: Handled Page Fault. Mapped Page 0 -> Physical Frame 2
+[OS KERNEL LOG]: Page Fault at Page 3. Invoking Page Fault Handler...
+[OS KERNEL LOG]: Handled Page Fault. Mapped Page 3 -> Physical Frame 3
+WELCOME TO THIS SIMULATED PAGE FAULT OS 
+
+------------------- JOB EXECUTED CLEANLY -------------------
+

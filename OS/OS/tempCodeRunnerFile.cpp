@@ -1,0 +1,1 @@
+Here is the complete C++ implementation for **Question 16** based on your image.

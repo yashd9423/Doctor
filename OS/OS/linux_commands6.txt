@@ -1,0 +1,102 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   LINUX UTILITIES - FILE CLIPPING, LINKING, & SORTING OPERATIONS
+Demonstrates utility commands like clipping headers, finding hidden files, absolute permissions, linking, and sorting.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. File clipping: Uses 'head' to extract the first 10 lines of a file and redirects the result to 'outfile'.
+   2. Hidden files: Finds hidden files in the current directory using 'find . -maxdepth 1 -name ".*"' and writes them to 'hidden'.
+   3. Absolute Chmod: Changes file permissions absolutely using octal mode (e.g., 'chmod 640 test').
+   4. Link Creation: Creates a hard link using 'ln' and a soft link using 'ln -s'.
+   5. Text transformation: Uses 'tr' for case conversions, 'cut' for character slicing, and 'sort | uniq -c' to count duplicate lines.
+==============================================================================
+
+40.	Write down Linux commands for following statements.
+viii.	Redirect the output of  head command to a file named outfile.  Use this as an input file for remaining commands.
+ix.	List all hidden files under current directory and store in “hidden” file
+x.	Assign write permission to owner and remove execute permission from other for an ordinary file named test by absolute way.
+xi.	To create soft and hard link for given file
+xii.	To convert lowercase to upper case of a given file
+xiii.	To extract 1st  and 10th  character  of a given file
+xiv.	To display how many times lines are repeated in a given file
+
+Here are the Linux commands for each of the given statements:
+viii. Redirect head output to outfile
+
+To extract the first 10 lines of a file (e.g., source.txt) and save them into outfile:
+
+┌──[ COMMAND ]──────────────────┐
+│ head source.txt > outfile      │
+└──────────────────────────────┘
+
+*(Note: As instructed, outfile will be treated as the input file for the remaining commands where applicable).*
+
+ix. List all hidden files and store in a file named "hidden"
+
+To search the current directory for hidden files (files starting with a dot .) and save the names into a file named hidden:
+
+┌──[ COMMAND ]───────────────────┐
+│ ls -a | grep '^\.' > hidden     │
+└───────────────────────────────┘
+
+*Alternatively, using find to isolate only files:*
+
+┌──[ COMMAND ]──────────────────────────────┐
+│ find . -maxdepth 1 -name ".*" > hidden     │
+└──────────────────────────────────────────┘
+
+x. Modify permissions of test by absolute way
+
+To assign write (and preserve/set read) permissions to the owner, while completely removing execute (and other) permissions from others using numeric/absolute mode (chmod octal):
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod 640 test                 │
+└──────────────────────────────┘
+
+* 6 (owner): Read ($4$) + Write ($2$) = $6$.
+* 4 (group): Read ($4$).
+* 0 (others): No permissions ($0$), removing execute or any other access.
+
+xi. Create soft and hard links for a given file
+
+To create a hard link named hard_link.lnk and a soft/symbolic link named soft_link.lnk pointing to outfile:
+Hard Link
+┌──[ COMMAND ]──────────────────┐
+│ ln outfile hard_link.lnk       │
+└──────────────────────────────┘
+Soft (Symbolic) Link
+┌──[ COMMAND ]───────────────────┐
+│ ln -s outfile soft_link.lnk     │
+└───────────────────────────────┘
+
+xii. Convert lowercase to uppercase of a given file
+
+To transform all lowercase characters to uppercase within outfile and view the results:
+
+┌──[ COMMAND ]──────────────────┐
+│ tr 'a-z' 'A-Z' < outfile       │
+└──────────────────────────────┘
+
+*To save the changes to a new file:*
+
+┌──[ COMMAND ]──────────────────┐
+│ tr 'a-z' 'A-Z' < outfile       │
+└──────────────────────────────┘ > uppercase_file.txt
+
+xiii. Extract 1st and 10th character of a given file
+
+To pull out specifically the 1st and 10th characters from each line of outfile:
+
+┌──[ COMMAND ]──────────────────┐
+│ cut -c 1,10 outfile            │
+└──────────────────────────────┘
+
+xiv. Display how many times lines are repeated in a given file
+
+To find duplicate lines and prefix them with a counter showing how many times they appear, the file must be sorted first:
+
+┌──[ COMMAND ]──────────────────┐
+│ sort outfile | uniq -c         │
+└──────────────────────────────┘

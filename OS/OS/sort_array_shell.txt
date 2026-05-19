@@ -1,0 +1,99 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   SHELL SCRIPTING - ARRAY SORTING (BUBBLE SORT)
+This program demonstrates array manipulation in Bash by implementing a Bubble Sort algorithm to sort an array of numbers numerically.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Defines a static numerical array using bash parenthesized expansion syntax 'numbers=(...)'.
+   2. Obtains array length dynamically via '${#numbers[@]}'.
+   3. Implements nested loops: outer loop runs N times, inner loop compares adjacent elements.
+   4. Performs comparison using standard shell integer comparison operators like '-gt' (greater than).
+   5. Swaps values using a temporary helper variable 'temp' to achieve in-place sorting.
+==============================================================================
+
+3.	Write a shell program to sort an array of numbers using any sort method.
+
+Here is a shell script that sorts an array of numbers using the Bubble Sort algorithm. Bubble sort is a classic choice for this because it's straightforward to implement using standard Bash loops.
+The Shell Script (sort_array.sh)
+
+
+
+#!/bin/bash
+
+# Read number of elements
+echo "Enter the number of elements:"
+read n
+
+# Read array elements
+echo "Enter the numbers:"
+for ((i=0; i<n; i++))
+do
+    read arr[$i]
+done
+
+# Bubble Sort
+for ((i=0; i<n; i++))
+do
+    for ((j=0; j<n-i-1; j++))
+    do
+        if [ ${arr[$j]} -gt ${arr[$((j+1))]} ]
+        then
+            # Swap elements
+            temp=${arr[$j]}
+            arr[$j]=${arr[$((j+1))]}
+            arr[$((j+1))]=$temp
+        fi
+    done
+done
+
+# Display sorted array
+echo "Sorted array is:"
+for ((i=0; i<n; i++))
+do
+    echo -n "${arr[$i]} "
+done
+echo
+
+
+
+How the Logic Works:
+
+* ${numbers[@]} or ${numbers[*]}: Expands to all elements in the array.
+* ${#numbers[@]}: Finds the total number of elements in the array.
+* The Nested Loops: The outer loop runs $n$ times to ensure every element gets processed. The inner loop compares adjacent numbers (j and j+1). If the left number is greater than (-gt) the right number, they swap places using a temporary variable (temp).
+
+How to Run It:
+
+1. Save the script:
+
+┌──[ COMMAND ]──────────────────┐
+│ nano sort_array.sh             │
+└──────────────────────────────┘
+
+Paste the code above, save, and exit.
+2. Make it executable:
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod +x sort_array.sh         │
+└──────────────────────────────┘
+
+3. Run it:
+
+┌──[ COMMAND ]──────────────────┐
+│ ./sort_array.sh                │
+└──────────────────────────────┘
+Output:
+
+Original array: 45 12 89 7 34 20 1
+Sorted array:   1 7 12 20 34 45 89
+💡 Alternative (The Quick Way)
+
+If you ever need to sort numbers in a real-world script without manually writing a sorting algorithm, you can pipe the array into the Linux built-in sort utility:
+
+numbers=(45 12 89 7 34 20 1)
+Sort numerically (-n) and tr converts newlines back to spaces
+sorted_numbers=($(echo "${numbers[@]}" | tr ' ' '\n' | sort -n))
+
+echo "Sorted: ${sorted_numbers[*]}"

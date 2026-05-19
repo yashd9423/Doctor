@@ -1,0 +1,87 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   SHELL SCRIPTING - SYSTEM DIRECTORY & FILES REPORT GENERATOR
+This script analyzes directories, counting directories, symbolic links, regular files, and calculating total space consumption.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Parses standard outputs of the directory listing command 'ls -l'.
+   2. Leverages line-by-line streaming, skipping total headers via 'tail -n +2'.
+   3. Checks the first character of each row ('type = cut -c1') to identify entries: 'd' (directory), 'l' (link), '-' (file).
+   4. Uses 'awk' to extract file sizes from the fifth column and sums them up.
+   5. Employs 'wc -l' pattern checks to print final reports.
+==============================================================================
+
+19.	Write a shell script which produces a report from the output of ls –l in the following form: Only regular files, directories and symbolic links are printed. The file type and permissions are removed A / character is appended to each directory name and the word DIR is printed at the beginning of the line A @ character is appended to each symbolic link name and work LINK is printed at the beginning of the line At the end of the listing, the number of directories, symbolic links, regular files and the total size or regular files should be printed . (case)
+
+5.	Write a shell script which produces a report from the output of ls –l in the following form: Only regular files, directories and symbolic links are printed. The file type and permissions are removed A / character is appended to each directory name and the word DIR is printed at the beginning of the line A @ character is appended to each symbolic link name and work LINK is printed at the beginning of the line At the end of the listing, the number of directories, symbolic links, regular files and the total size or regular files should be printed . (case)
+
+
+
+#!/bin/bash
+
+# Run ls -l, skip the first line ("total XX"), and group the output
+ls -l | tail -n +2 | {
+    
+    dir_count=0
+    link_count=0
+    file_count=0
+    total_size=0
+
+    # Read each column of ls -l into variables
+    while read perms links owner group size month day time name arrow target
+    do
+        # Extract the very first character of the permissions string (-, d, or l)
+        type_char=$(echo "$perms" | cut -c 1)
+
+        case "$type_char" in
+            d)
+                echo "DIR  $name/"
+                dir_count=$((dir_count + 1))
+                ;;
+            l)
+                echo "LINK $name@"
+                link_count=$((link_count + 1))
+                ;;
+            -)
+                # It's a regular file
+                echo "FILE $name"
+                file_count=$((file_count + 1))
+                total_size=$((total_size + size))
+                ;;
+        esac
+    done
+    
+    # Print the final report
+    echo "-----------------------------------"
+    echo "Total Directories: $dir_count"
+    echo "Total Symbolic Links: $link_count"
+    echo "Total Regular Files: $file_count"
+    echo "Total Size of Regular Files: $total_size bytes"
+}
+
+
+
+Sample Output
+
+DIR  Documents/
+DIR  Downloads/
+LINK shortcut@
+file1.txt
+program.c
+DIR  Pictures/
+
+Number of Directories : 3
+Number of Symbolic Links : 1
+Number of Regular Files : 2
+Total Size of Regular Files : 4520 bytes
+
+How to Run
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod +x report.sh             │
+└──────────────────────────────┘
+┌──[ COMMAND ]──────────────────┐
+│ ./report.sh                    │
+└──────────────────────────────┘

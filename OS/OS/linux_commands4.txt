@@ -1,0 +1,120 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   LINUX UTILITIES - INTERMEDIATE SYSADMIN COMMANDS
+Demonstrates shell operations like moving files, listing hidden directories, absolute permissions, links, and case conversions.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Redirects mv command output/errors to 'outfile' via standard redirection (mv source dest > outfile 2>&1).
+   2. Hidden directories: Lists hidden entries using 'ls -ld .[!.]*' and saves them to 'hidden'.
+   3. Absolute Chmod: Changes file permissions absolutely using octal mode (e.g., 'chmod 624 test').
+   4. Link Creation: Uses 'ln -s' to create soft/symbolic links and 'ln' to create hard links.
+   5. Text transformation: Uses 'tr' for case conversions, 'cut' for character slicing, and 'sort | uniq -c' to count duplicate lines.
+==============================================================================
+
+28.	Write down Linux commands for following statements.
+a.	Redirect the output of mv command to a file named outfile.  Use this as an input file  for remaining commands.
+b.	List all hidden files under current directory and store in “hidden” file
+c.	Assign write permission to group user and remove execute permission from owner for an ordinary file named test by absolute way
+d.	To create soft and hard link for given file
+e.	To convert lowercase to upper case of a given file
+f.	To extract 2nd   and 3rd   character of a given file
+g.	To display how many times lines are repeated in a given file
+
+Here are the correct Linux commands (clean, exam-ready, and directly writable in answer sheets):
+
+⸻
+
+🟢 a) Redirect output of mv to file outfile
+
+┌──[ COMMAND ]─────────────────────────────┐
+│ mv sourcefile destfile > outfile 2>&1     │
+└─────────────────────────────────────────┘
+
+👉 Explanation:
+
+* > outfile stores output
+* 2>&1 stores errors too
+    (Note: mv normally has no output, so this captures status/errors)
+
+⸻
+
+🟢 b) List hidden files and store in hidden
+
+┌──[ COMMAND ]───────────────────┐
+│ ls -a | grep '^\.' > hidden     │
+└───────────────────────────────┘
+
+👉 Alternative (better direct approach):
+
+┌──[ COMMAND ]──────────────────┐
+│ ls -ld .[!.]* > hidden         │
+└──────────────────────────────┘
+
+⸻
+
+🟢 c) Absolute permission change for test
+
+* Write permission to group
+* Remove execute permission from owner
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod 624 test                 │
+└──────────────────────────────┘
+
+👉 Explanation (absolute method):
+
+* Owner = 6 (rw-)
+* Group = 2 (-w-)
+* Others = 4 (r–)
+
+⸻
+
+🟢 d) Create soft and hard link
+
+Soft link:
+
+┌──[ COMMAND ]─────────────────────────┐
+│ ln -s original_file softlink_file     │
+└─────────────────────────────────────┘
+
+Hard link:
+
+┌──[ COMMAND ]──────────────────────┐
+│ ln original_file hardlink_file     │
+└──────────────────────────────────┘
+
+⸻
+
+🟢 e) Convert lowercase to uppercase
+
+┌──[ COMMAND ]───────────────────────────────┐
+│ tr 'a-z' 'A-Z' < inputfile > outputfile     │
+└───────────────────────────────────────────┘
+
+⸻
+
+🟢 f) Extract 2nd and 3rd character of each line
+
+┌──[ COMMAND ]──────────────────┐
+│ cut -c2-3 filename             │
+└──────────────────────────────┘
+
+⸻
+
+🟢 g) Display how many times lines are repeated
+
+┌──[ COMMAND ]──────────────────┐
+│ sort filename | uniq -c        │
+└──────────────────────────────┘
+
+⸻
+
+🚀 Exam Power Notes (very important)
+
+* chmod 624 → absolute permission trick (frequently asked)
+* ln -s → soft link (symbolic)
+* tr → case conversion
+* cut → character extraction
+* uniq -c → duplicate line count (always with sort first)

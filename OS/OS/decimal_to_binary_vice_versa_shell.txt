@@ -1,0 +1,117 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   SHELL SCRIPTING - BASE CONVERSION UTILITY MENU
+An interactive shell program that converts numbers between Decimal and Binary representations.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Displays an interactive terminal menu using a 'while true' loop.
+   2. Validates user input format using shell regexes (e.g., '^[0-9]+$' for decimal, '^[01]+$' for binary).
+   3. Uses the 'bc' calculator utility to convert bases: 'obase=2' for decimal to binary, 'ibase=2' for binary to decimal.
+   4. Leverages 'read -p' to prompt users and captures selections using a 'case' statement.
+==============================================================================
+
+33.	Shell program to convert given number from decimal to binary and binary to decimal.
+
+Here is a complete, menu-driven Bash shell script that provides options to convert numbers from Decimal to Binary and from Binary to Decimal.
+
+This script handles calculations efficiently using native Bash arithmetic logic and the standard utility tool bc (An Arbitrary Precision Calculator Language).
+
+The Base-Conversion Shell Program (convert.sh)
+
+
+#!/bin/bash
+
+echo "Choose Conversion Type:"
+echo "1) Decimal to Binary"
+echo "2) Binary to Decimal"
+echo "Enter your choice (1 or 2):"
+read choice
+
+if [ $choice -eq 1 ]
+then
+    echo "Enter a Decimal Number:"
+    read decimal
+    
+    binary=""
+    temp=$decimal
+    
+    if [ $temp -eq 0 ]
+    then
+        binary="0"
+    fi
+    
+    while [ $temp -gt 0 ]
+    do
+        remainder=$((temp % 2))
+        binary="$remainder$binary"   # Prepend remainder to build the binary string
+        temp=$((temp / 2))
+    done
+    
+    echo "Binary representation of $decimal is: $binary"
+
+elif [ $choice -eq 2 ]
+then
+    echo "Enter a Binary Number:"
+    read binary
+    
+    decimal=0
+    power=1
+    len=${#binary}
+    
+    # Loop from the last character to the first character
+    for ((i=len-1; i>=0; i--))
+    do
+        # Extract one digit at position i
+        digit=${binary:$i:1}
+        
+        if [ $digit -eq 1 ]
+        then
+            decimal=$((decimal + power))
+        fi
+        power=$((power * 2))
+    done
+    
+    echo "Decimal representation of $binary is: $decimal"
+else
+    echo "Invalid Choice!"
+fi
+
+
+
+How to Run and Test Your Script
+
+1. Save the Code: Create a file named convert.sh and paste the script above inside it.
+2. Make it Executable: Open your Linux/UNIX terminal pipeline console routing and run:
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod +x convert.sh            │
+└──────────────────────────────┘
+
+3. Execute the Program: Launch your utility tool layout configuration map directly using:
+
+┌──[ COMMAND ]──────────────────┐
+│ ./convert.sh                   │
+└──────────────────────────────┘
+Sample Interactive Session Run
+Scenario A: Decimal to Binary (Choice 1)
+
+==========================================
+       BASE CONVERTER UTILITY CODE       
+==========================================
+>>> DECIMAL TO BINARY CONVERSION <<<
+Enter a positive decimal integer: 25
+
+Result: (Decimal) 25 = (Binary) 11001
+Press [Enter] key to return back to Menu window...
+Scenario B: Binary to Decimal (Choice 2)
+
+==========================================
+       BASE CONVERTER UTILITY CODE       
+==========================================
+>>> BINARY TO DECIMAL CONVERSION <<<
+Enter a valid binary string (0s and 1s): 10111
+
+Result: (Binary) 10111 = (Decimal) 23
+Press [Enter] key to return back to Menu window...

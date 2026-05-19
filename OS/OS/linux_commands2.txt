@@ -1,0 +1,91 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   LINUX UTILITIES & UTILS DEMONSTRATION II
+This covers standard input redirection, absolute permissions (octal mode), symbolic links, and stream parsing commands.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Input Capture: Uses 'cat > outfile' to write stdin lines into 'outfile' continuously.
+   2. Hidden files: Uses 'ls -d .* > hidden' to list directory entries starting with '.' (hidden files).
+   3. Absolute Chmod: Uses octal numbers (e.g., '640' for owner=rw-, group=r--, other=---) to change permissions absolutely.
+   4. Links: Uses 'ln' for hard links (shares inode) and 'ln -s' for symbolic/soft links (pointer to file).
+   5. Stream editing: Demonstrates 'tr' for case transforms, 'cut -c' for column carving, and 'sort | uniq -c' for count sorting.
+==============================================================================
+
+5.	Write down Linux commands for following statements.
+i.	Redirect the output of  cat command to a file named outfile.  Use this as an input file 
+ for remaining commands.
+ii.	List all hidden files under current directory and store in “hidden” file
+iii.	Assign write permission to owner and remove execute permission from other for an ordinary file named test by absolute way.
+iv.	To create soft and hard link for given file
+v.	To convert lowercase to upper case of a given file
+vi.	To extract 1st  and 10th  character  of a given file
+vii.	To display how many times lines are repeated in a given file
+
+Here are the Linux commands for each statement. As requested in the first step, outfile is used as the input file for the subsequent commands wherever applicable.
+i. Redirect cat output to outfile
+
+To read input from the terminal and save it into a file named outfile (press Ctrl+D on a new line when you are done typing):
+
+┌──[ COMMAND ]──────────────────┐
+│ cat > outfile                  │
+└──────────────────────────────┘
+ii. List all hidden files and store in hidden file
+
+Hidden files in Linux start with a dot (.). To list only hidden files and directories and save them:
+
+┌──[ COMMAND ]──────────────────┐
+│ ls -d .* > hidden              │
+└──────────────────────────────┘
+iii. Change permissions of test using the Absolute Method
+
+The absolute method uses octal (numeric) values.
+
+* To give the owner write permission (and keep read, total = 6), and completely strip execute (and read/write if intended) from others. Assuming standard default permissions of Read/Write for owner (6), Read for group (4), and No permissions for others (0):
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod 640 test                 │
+└──────────────────────────────┘
+
+*(If you want to give the owner only write permission and nothing else, and strip others completely, use ┌──[ COMMAND ]──────────────────┐
+│ chmod 200 test                 │
+└──────────────────────────────┘).*
+iv. Create soft and hard links
+
+To create links for outfile:
+
+* Hard Link (named hard_link):
+
+┌──[ COMMAND ]──────────────────┐
+│ ln outfile hard_link           │
+└──────────────────────────────┘
+
+* Soft Link / Symbolic Link (named soft_link):
+
+┌──[ COMMAND ]──────────────────┐
+│ ln -s outfile soft_link        │
+└──────────────────────────────┘
+v. Convert lowercase to uppercase
+
+Using outfile as the input file, you can use the tr (translate) command:
+
+┌──[ COMMAND ]──────────────────┐
+│ tr 'a-z' 'A-Z' < outfile       │
+└──────────────────────────────┘
+vi. Extract 1st and 10th character of a file
+
+Using the cut command with the -c flag allows you to specify exact character positions from outfile:
+
+┌──[ COMMAND ]──────────────────┐
+│ cut -c 1,10 outfile            │
+└──────────────────────────────┘
+vii. Display how many times lines are repeated
+
+To count duplicate lines, the file must first be sorted because the uniq command only compares adjacent lines.
+
+┌──[ COMMAND ]──────────────────┐
+│ sort outfile | uniq -c         │
+└──────────────────────────────┘
+
+*> Note: The -c flag stands for "count" and prefixes each line with the number of times it occurred.*

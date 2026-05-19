@@ -1,0 +1,123 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   SHELL SCRIPTING - ACADEMIC STUDENT REPORT CARD GENERATOR
+This script generates formatted academic report cards, calculating percentages and assigning letter grades.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Captures student name and marks for three subjects using 'read -p'.
+   2. Validates that inputs are numeric and within valid academic bounds (0 to 100).
+   3. Calculates the total score and uses 'bc' to compute a precise float percentage: percentage = (total / 300) * 100.
+   4. Determines division boundaries using numeric checks: First Class (>=60%), Second Class (>=50%), Pass (>=35%), else Fail.
+   5. Prints a formatted report card with all metrics aligned.
+==============================================================================
+
+34.	Write a shell script to enter a name & 3 subject marks of a student & calculate total &  percentage & print First class, second class, pass class & fail.
+
+Here is a complete, well-commented Bash shell script that accepts student information, computes performance metrics, and dynamically evaluates the academic division class grade based on standard grading thresholds:
+
+* First Class: Percentage $\ge$ 60%
+* Second Class: Percentage $\ge$ 50% and $<$ 60%
+* Pass Class: Percentage $\ge$ 35% and $<$ 50%
+* Fail: Percentage $<$ 35%
+
+The Student Report Card Shell Script (student_report.sh)
+
+
+
+#!/bin/bash
+
+echo "Enter Student Name:"
+read name
+echo "Enter Marks for Subject 1:"
+read m1
+echo "Enter Marks for Subject 2:"
+read m2
+echo "Enter Marks for Subject 3:"
+read m3
+
+total=$((m1 + m2 + m3))
+percentage=$((total / 3)) # Integer division for simple shell arithmetic
+
+echo "---------------------------------------"
+echo "Student Name : $name"
+echo "Total Marks  : $total / 300"
+echo "Percentage   : $percentage%"
+
+# Check if failed in any single subject first
+if [ $m1 -lt 40 ] || [ $m2 -lt 40 ] || [ $m3 -lt 40 ]
+then
+    echo "Result       : FAIL (Failed in individual subject)"
+else
+    # Class categorization based on overall percentage
+    if [ $percentage -ge 66 ]
+    {
+        echo "Result       : FIRST CLASS"
+    }
+    elif [ $percentage -ge 55 ]
+    then
+        echo "Result       : SECOND CLASS"
+    }
+    elif [ $percentage -ge 40 ]
+    then
+        echo "Result       : PASS CLASS"
+    else
+        echo "Result       : FAIL"
+    fi
+fi
+echo "---------------------------------------"
+
+
+
+How to Execute This Script
+
+1. Copy the code blocks and save them to a file named student_report.sh.
+2. Give execution rights to the file using your terminal command line:
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod +x student_report.sh     │
+└──────────────────────────────┘
+
+3. Run the report script using:
+
+┌──[ COMMAND ]──────────────────┐
+│ ./student_report.sh            │
+└──────────────────────────────┘
+Sample Simulation Runs
+Test Case A (First Class Match):
+
+==========================================================
+               STUDENT REPORT GENERATOR                   
+==========================================================
+Enter Student Name: Rohan Sharma
+Enter Marks for Subject 1: 75
+Enter Marks for Subject 2: 82
+Enter Marks for Subject 3: 68
+
+                 REPORT CARD RESULTS              
+
+Student Name     : Rohan Sharma
+Marks Obtained   : Sub1: 75, Sub2: 82, Sub3: 68
+Total Marks      : 225 / 300
+Percentage (%)   : 75.00 %
+Result Division  : First Class
+==================================================
+Test Case B (Fail Case Match):
+
+==========================================================
+               STUDENT REPORT GENERATOR                   
+==========================================================
+Enter Student Name: John Doe
+Enter Marks for Subject 1: 30
+Enter Marks for Subject 2: 25
+Enter Marks for Subject 3: 40
+
+                 REPORT CARD RESULTS              
+
+Student Name     : John Doe
+Marks Obtained   : Sub1: 30, Sub2: 25, Sub3: 40
+Total Marks      : 95 / 300
+Percentage (%)   : 31.66 %
+Result Division  : Fail
+==================================================

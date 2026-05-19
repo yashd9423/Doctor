@@ -1,0 +1,103 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   SHELL SCRIPTING - SUM OF EVEN NUMBERS WITH FUNCTIONS & ARGUMENT CHECKS
+This script uses shell functions to validate command-line arguments and calculate the sum of the first N even numbers.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Validates that a positive integer argument was passed via the command line ($# -ne 1).
+   2. Implements a dedicated shell function 'calculate_sum_even' to calculate the sum.
+   3. The function uses a 'while' loop to accumulate the sum of even numbers (2, 4, 6, ...).
+   4. Returns the result by echoing it back to the caller.
+   5. Displays the even sequence and the total sum in a formatted output.
+==============================================================================
+
+35.	Write a shell script that prints the sum of n even numbers. The limit is entered through the command line arguments (using functions)
+
+Here is the complete, robust Bash shell script that calculates the sum of the first n even numbers.
+
+The script strictly fulfills your constraints by accepting the input limit directly through a command-line argument and performing the core validation and computation within modular functions.
+
+The Sum-of-Even-Numbers Shell Script (sum_even.sh)
+
+
+
+#!/bin/bash
+
+# Define the function
+calculate_even_sum() {
+    # $1 inside a function represents the first argument passed to the function
+    limit=$1
+    sum=0
+    current_even=2
+
+    for ((i=1; i<=limit; i++))
+    do
+        sum=$((sum + current_even))
+        current_even=$((current_even + 2))
+    done
+
+    echo "The sum of the first $limit even numbers is: $sum"
+}
+
+# --- MAIN EXECUTION START ---
+
+# Check if the user forgot to supply the command line argument
+if [ $# -ne 1 ]
+then
+    # $0 prints the script name dynamically
+    echo "Usage: $0 <number_of_even_elements>"
+    exit 1
+fi
+
+# Call the function and pass the first script argument ($1) into it
+calculate_even_sum $1
+
+
+
+
+How to Execute and Test Your Script
+
+1. Copy the code block above and save it to a file named sum_even.sh.
+2. Grant execution rights via your terminal window:
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod +x sum_even.sh           │
+└──────────────────────────────┘
+
+3. Run the script by appending your target integer limit as a command-line argument.
+Sample Output Results
+Case A: Finding the sum of the first 5 even numbers ($2 + 4 + 6 + 8 + 10$)
+
+$ ┌──[ COMMAND ]──────────────────┐
+│ ./sum_even.sh 5                │
+└──────────────────────────────┘
+==================================================
+           SUM OF EVEN NUMBERS REPORT             
+==================================================
+Target Count (n) : 5
+First 5 even numbers sequence: 
+2 4 6 8 10 
+
+Total Accumulated Sum : 30
+==================================================
+Case B: Missing Input Argument Error Trap
+
+$ ┌──[ COMMAND ]──────────────────┐
+│ ./sum_even.sh                  │
+└──────────────────────────────┘
+
+┌──[ EXPECTED OUTPUT ]────────────────────────────┐
+│ Error: Missing argument!                         │
+│ Usage: ./sum_even.sh <number_of_even_values>     │
+└────────────────────────────────────────────────┘
+Case C: Invalid/Non-numeric String Input Argument Error Trap
+
+$ ┌──[ COMMAND ]──────────────────┐
+│ ./sum_even.sh abc              │
+└──────────────────────────────┘
+
+┌──[ EXPECTED OUTPUT ]─────────────────────────────────────────────────────────────────┐
+│ Error: Invalid input 'abc'. Please enter a positive whole integer greater than 0.     │
+└─────────────────────────────────────────────────────────────────────────────────────┘

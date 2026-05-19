@@ -1,0 +1,61 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   LINUX UTILITIES & UTILS DEMONSTRATION I
+This set of commands covers output redirection, regular expressions, user queries, and permission updates in Linux systems.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Redirection: Redirects 'ls' directory listing to 'outfile' via standard stdout redirection ('>').
+   2. Pattern Filter: Uses 'grep' with regex '[0-9]' to capture digits from 'outfile' and output to 'list'.
+   3. Chmod relative: 'chmod u+x,o-r test' changes file permissions relatively (adds executable to user, removes read from others).
+   4. Shell Alias: Uses 'alias rm="rm -i"' to enforce interactive, safe removals.
+   5. Users count: Pipes 'who' to 'wc -l' to count logged-in user terminals.
+==============================================================================
+
+4.	Write down Linux commands for following statements.
+i.	 Redirect the output of  ls command to a file named outfile.  Use this as an input file 
+  for remaining commands.
+ii.	To select the lines in a file which has digit as one of the character in that line and redirect the output to the file named list. 
+iii.	Assign execute permission to owner and remove read permission from other for an ordinary file named test by relative way.
+iv.	Create an alias named rm that always deletes file interactively.
+v.	Count the currently login users to the system.
+
+Here are the Linux commands for each of the requested tasks, based on using outfile as the input source where specified.
+i. Redirect ls output to outfile
+
+To save the list of files in the current directory into a file named outfile:
+
+┌──[ COMMAND ]──────────────────┐
+│ ls > outfile                   │
+└──────────────────────────────┘
+ii. Select lines with at least one digit and redirect to list
+
+Using outfile as the input file, we use grep with a character class [0-9] to find lines containing any digit, and redirect (>) the result to list:
+
+┌──[ COMMAND ]───────────────────┐
+│ grep "[0-9]" outfile > list     │
+└───────────────────────────────┘
+iii. Change permissions of file test (Relative Method)
+
+To add execute permission (+x) for the owner/user (u) and remove read permission (-r) from others (o) using the relative (symbolic) method:
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod u+x,o-r test             │
+└──────────────────────────────┘
+iv. Create an interactive rm alias
+
+To make rm always prompt you for confirmation before deleting a file, use the -i flag.
+
+┌──[ COMMAND ]──────────────────┐
+│ alias rm='rm -i'               │
+└──────────────────────────────┘
+
+*> Note: To make this alias permanent so it works every time you open a terminal, you would append this line to your ~/.bashrc file.*
+v. Count currently logged-in users
+
+The who or users command lists logged-in users, and piping (|) that output into wc -l counts the number of lines (which equals the number of users):
+
+┌──[ COMMAND ]──────────────────┐
+│ who | wc -l                    │
+└──────────────────────────────┘

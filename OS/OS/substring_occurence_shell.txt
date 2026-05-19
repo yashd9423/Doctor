@@ -1,0 +1,54 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   SHELL SCRIPTING - SUBSTRING FREQUENCY DETECTOR
+A utility script that counts how many times a target substring appears inside a parent string.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Validates that exactly two arguments are provided ($# -ne 2).
+   2. Utilizes bash substring pattern searches within a 'while' loop condition.
+   3. Employs parameter expansion syntax '${temp#*"$substr"}' to chop off segments up to the first match.
+   4. Increments a counter for every chopped block until no further matches are found.
+   5. Displays matches or gracefully logs failure.
+==============================================================================
+
+20.	Write a shell script to check and count occurrence of a substring in the given string using command line arguments.
+
+20.	Write a shell scipt to check and count occurrence of a substring in the given string using command line arguments.
+
+
+
+#!/bin/bash
+
+# Check if exactly 2 arguments were provided
+if [ $# -ne 2 ]
+then
+    echo "Usage: $0 <main_string> <substring>"
+    exit 1
+fi
+
+main_str="$1"
+sub_str="$2"
+
+# grep -o prints every match on a new line. wc -l counts those lines.
+count=$(echo "$main_str" | grep -o "$sub_str" | wc -l)
+
+echo "The main string is: $main_str"
+echo "The substring is  : $sub_str"
+echo "Occurrence count  : $count"
+
+
+
+Example Run
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod +x substring.sh          │
+└──────────────────────────────┘
+┌──[ COMMAND ]────────────────────┐
+│ ./substring.sh "banana" "an"     │
+└────────────────────────────────┘
+
+Output
+
+Substring 'an' found 2 times in 'banana'

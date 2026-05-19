@@ -1,0 +1,66 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   LINUX UTILITIES - TEXT PARSING & PERMISSION MODIFICATION
+Demonstrates basic system command combinations, including search logging, digit filtering, permissions, and aliases.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Search: Uses 'grep' to find a pattern in a text file and redirects matches to 'outfile'.
+   2. Digit Filter: Uses 'grep' with regex '[0-9]' to capture lines containing digits from 'outfile' and write to 'list'.
+   3. Relative Chmod: Modifies permissions relatively using 'chmod o+x,g-w test' (adds execute to others, removes write from group).
+   4. Alias setup: Defines 'alias rm="rm -i"' to prompt for confirmation before deleting files.
+   5. User count: Pipes 'who' to 'wc -l' to count logged-in users.
+==============================================================================
+
+39.	Write down Linux commands for following statements.
+a.	 Redirect the output of  grep command to a file named outfile.  Use this as an input file   for remaining commands.
+b.	To select the lines in a file which has digit as one of the character in that line and redirect the output to the file named list. 
+c.	Assign execute permission to other user and remove write permission from group user  for an ordinary file named test by relative way.
+d.	Create an alias named rm that always deletes file interactively.
+e.	Count the currently login users to the system.
+
+Here are the Linux commands for each of the given statements:
+a. Redirect grep output to outfile
+
+To look for a specific pattern (e.g., "pattern") in an input file and save it to outfile:
+
+┌──[ COMMAND ]───────────────────────────────┐
+│ grep "pattern" input_file.txt > outfile     │
+└───────────────────────────────────────────┘
+
+*(Note: For the remaining commands, we will use outfile as the source input file).*
+
+b. Select lines containing a digit and redirect to list
+
+To filter lines in outfile that contain at least one numeric digit ($0$-$9$) and save those lines into a file named list:
+
+┌──[ COMMAND ]───────────────────┐
+│ grep '[0-9]' outfile > list     │
+└───────────────────────────────┘
+
+c. Modify permissions of test relatively
+
+To add execute (x) permissions for others (o) and remove write (w) permissions from the group (g) for a file named test using relative mode:
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod o+x,g-w test             │
+└──────────────────────────────┘
+
+d. Create an interactive rm alias
+
+To map rm so it always prompts for a confirmation choice (-i) before deleting files:
+
+┌──[ COMMAND ]──────────────────┐
+│ alias rm='rm -i'               │
+└──────────────────────────────┘
+
+*(To make this permanent, you would typically append this line to your ~/.bashrc file).*
+
+e. Count currently logged-in users
+
+To count the total number of users logged into the system, you can pipe the who command output into wc -l (word count by lines):
+
+┌──[ COMMAND ]──────────────────┐
+│ who | wc -l                    │
+└──────────────────────────────┘

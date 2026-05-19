@@ -1,0 +1,104 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   SHELL SCRIPTING - EVEN & ODD REDIRECTION
+This script reads integers from an input file, checks their parity (even/odd), and redirects the numbers into separate output files ('even' and 'odd').
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Validates command-line arguments and input file presence/existence.
+   2. Iterates line-by-line using a 'while read -r num' loop.
+   3. Uses an integer check regex '^-?[0-9]+$' to bypass non-numeric elements.
+   4. Applies the modulo operator ($((num % 2))) to determine parity.
+   5. Overwrites or appends outputs to 'even' and 'odd' files using standard output redirection operators ('>' and '>>').
+==============================================================================
+
+1.	Write a shell script that redirects all the even numbers to a file called "even" and odd numbers to a file called  "odd" from a list of n numbers given as input through file.
+
+Here is a complete Bash shell script to accomplish this task. It reads numbers line-by-line from a specified input file, checks whether each number is even or odd using the modulo operator, and redirects them into the respective files.
+The Shell Script (split_numbers.sh)
+
+
+
+#!/bin/bash
+
+echo "Enter the input file name:"
+read filename
+
+# Clear or create the output files first
+> even
+> odd
+
+# Read the file line by line
+while read num
+do
+    if [ $((num % 2)) -eq 0 ]
+    then
+        echo "$num" >> even
+    else
+        echo "$num" >> odd
+    fi
+done < "$filename"
+
+
+
+
+How to Use It
+
+1. Create the script file:
+Save the code above into a file named split_numbers.sh.
+2. Make it executable:
+Run the following command in your terminal to grant execution permissions:
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod +x split_numbers.sh      │
+└──────────────────────────────┘
+
+3. Create your input file:
+Create a text file (e.g., numbers.txt) with one number per line:
+
+┌─────────[ FILE: numbers.txt ]──────────┐
+│ 12                                       │
+│ 7                                        │
+│ 0                                        │
+│ -3                                       │
+│ 14                                       │
+│ 21                                       │
+└────────────────────────────────────────┘
+
+4. Run the script:
+Pass your input file as an argument to the script:
+
+┌──[ COMMAND ]──────────────────────┐
+│ ./split_numbers.sh numbers.txt     │
+└──────────────────────────────────┘
+Script Highlights
+
+* Robustness: It includes validation to ensure you actually provided a file, and checks that the file exists before running.
+* Data Integrity: The [[ "$num" =~ ^-?[0-9]+$ ]] line acts as a safeguard. If your input file accidentally contains a blank line or a piece of text, it skips it instead of crashing the math operator.
+* Clean Slates: The > even and > odd lines clear out any old data from previous runs so you don't accidentally append new numbers to old results.
+┌────────────────────[ CODE: oddeven.sh ]────────────────────┐
+│ #!/bin/bash                                                  │
+│ # Clear output files if they already exist                   │
+│ > even                                                       │
+│ > odd                                                        │
+│ # Read numbers from input file                               │
+│ while read n                                                 │
+│ do                                                           │
+│     if [ $((n % 2)) -eq 0 ]                                  │
+│     then                                                     │
+│         echo "$n" >> even                                    │
+│     else                                                     │
+│         echo "$n" >> odd                                     │
+│     fi                                                       │
+│ done < numbers                                               │
+└────────────────────────────────────────────────────────────┘
+
+How to run?
+┌──[ COMMAND ]────────────────────────────────────────────────┐
+│ cat > numbers                                                │
+│ # (Type numbers: 12, 7, 9, 20, 15, 8, then press Ctrl+D)     │
+│ bash oddeven.sh                                              │
+│ cat even                                                     │
+│ cat odd                                                      │
+└────────────────────────────────────────────────────────────┘

@@ -1,0 +1,87 @@
+==============================================================================
+🧠 OPERATING SYSTEMS THEORY & LOGIC EXPLANATION
+==============================================================================
+📖 CORE THEORY:
+   SHELL SCRIPTING - SHORTEST FILENAME SEARCH
+This script scans the current directory and identifies the filename containing the shortest string length, proving shell string length operations.
+
+⚙️ CODE IMPLEMENTATION LOGIC:
+   1. Uses loop 'for file in *' to traverse all directories/files.
+   2. Computes the character length of each filename using standard shell expansion syntax '${#file}'.
+   3. Compares lengths dynamically in an iterative minimum-search pattern using the '-lt' operator.
+   4. Safely ignores empty directory entries by using the existence check '[ -e "$file" ]'.
+   5. Outputs the shortest filename and its character count.
+==============================================================================
+
+2.	Write a shell script to display the smallest file name(in respect of the string length) among the list of files available in the current directory.
+
+Here is the shell script to find and display the file name with the shortest string length in the current directory.
+The Shell Script (smallest_name.sh)
+
+
+
+
+#!/bin/bash
+
+min_len=9999
+shortest_file=""
+
+for file in *
+do
+    # Check if it is a regular file (not a directory)
+    if [ -f "$file" ]
+    then
+        # ${#file} gets the length of the string
+        len=${#file}
+        
+        if [ $len -lt $min_len ]
+        then
+            min_len=$len
+            shortest_file=$file
+        fi
+    fi
+done
+
+echo "The file with the smallest name is: $shortest_file"
+echo "Length: $min_len characters"
+
+
+
+
+How it works:
+
+* for file in *: The wildcard * expands to all files and folders in the current directory.
+* ${#file}: This is a built-in Bash feature that efficiently counts the number of characters in the variable $file without needing to call external tools like wc -c.
+* -lt: Stands for "less than", which compares the character counts.
+
+How to Run It:
+
+1. Save the script:
+
+┌──[ COMMAND ]──────────────────┐
+│ nano smallest_name.sh          │
+└──────────────────────────────┘
+
+Paste the code above into the file, save, and exit.
+2. Make it executable:
+
+┌──[ COMMAND ]──────────────────┐
+│ chmod +x smallest_name.sh      │
+└──────────────────────────────┘
+
+3. Run it:
+
+┌──[ COMMAND ]──────────────────┐
+│ ./smallest_name.sh             │
+└──────────────────────────────┘
+Example Scenario:
+
+If your current directory has these three files:
+
+* homework_assignment.txt (23 characters)
+* test.py (7 characters)
+* a.out (5 characters)
+
+Running the script will output:
+
+Smallest file name: a.out (Length: 5 characters)
